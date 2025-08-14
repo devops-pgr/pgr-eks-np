@@ -1,0 +1,34 @@
+# Ignore .terraform folders anywhere
+**/.terraform/
+
+# Ignore Terraform state files anywhere
+**/*.tfstate
+**/*.tfstate.*
+
+# Ignore plan files anywhere
+**/*.tfplan
+
+# Ignore variable files anywhere
+**/*.tfvars.json
+
+# Ignore override files anywhere
+**/*_override.tf
+**/*_override.tf.json
+**/override.tf
+**/override.tf.json
+
+# Ignore crash logs anywhere
+**/crash.log
+
+# Ignore backup, swap, or temp files anywhere
+**/*.backup
+**/*.bak
+**/*.swp
+**/*.tmp
+
+# Ignore Terraform CLI config files
+.terraformrc
+terraform.rc
+
+# Ignore Terragrunt cache folders anywhere
+**/.terragrunt-cache/

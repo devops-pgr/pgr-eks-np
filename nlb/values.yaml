@@ -1,0 +1,22 @@
+controller:
+  extraArgs:
+    tcp-services-configmap: ingress-nginx/tcp-services
+    udp-services-configmap: ingress-nginx/udp-services
+  healthStatus: true
+  hostPort: 
+    enabled: false
+  kind: DaemonSet
+  service:
+    annotations:
+      service.beta.kubernetes.io/aws-load-balancer-type: nlb
+      service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+      service.beta.kubernetes.io/aws-load-balancer-backend-protocol: tcp
+      service.beta.kubernetes.io/aws-load-balancer-subnets: subnet-0589408416223e28c,subnet-024f0bff4c4934ed1
+    create: false
+    type: LoadBalancer
+
+defaultBackend:
+  enabled: true
+
+nodeSelector:
+  node-role.kubernetes.io/ingress: "true"
